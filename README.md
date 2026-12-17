@@ -1,72 +1,38 @@
-# Drawing Thoughts KMP 🎨
+# Drawing Thoughts
 
-![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin%20Multiplatform-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Desktop](https://img.shields.io/badge/Desktop-JVM-orange?style=for-the-badge&logo=java&logoColor=white)
+A whiteboard app with an infinite canvas, for Android and desktop. Both run from the same Kotlin Multiplatform code, UI included.
 
-**Drawing Thoughts** is a cross-platform application built using **Kotlin Multiplatform (KMP)** and **Compose Multiplatform**. It allows users to [sketch ideas / take visual notes] seamlessly across Android devices and Desktop (Windows/macOS/Linux) environments using a single shared codebase.
+It is on [Google Play](https://play.google.com/store/apps/details?id=com.yasadevs.drawingthoughts).
 
-##  About The Project
+<img src="https://alyasa62.github.io/assets/images/project-drawing-thoughts-ui.png" width="260" alt="Drawing Thoughts on Android">
 
-This project demonstrates the power of sharing UI and logic between mobile and desktop platforms. By leveraging Compose Multiplatform, **Drawing Thoughts** delivers a native-feeling experience on both targets without maintaining separate UI codebases. Drawing Thoughts is a powerful whiteboard application designed to give your ideas unlimited space. Built using Kotlin Multiplatform (KMP), it provides a seamless drawing experience on both Android and Desktop.
+## What I built
 
-Unlike standard drawing apps with fixed boundaries, this project features an infinite canvas, allowing users to sketch without running out of room. To help navigate this vast space, it includes a built-in minimap. Users can also export their creations and save them directly to their device's gallery.
+- Pen, highlighter, laser pen, eraser, text, images, and shapes from plain lines to stars and hexagons
+- Pan and zoom, with a minimap so you don't get lost on a big canvas
+- Select, move and resize anything after drawing it
+- Undo and redo, up to 50 steps
+- Folders, each with its own background (dots, grid, lines or blank)
+- Export to PNG, either the whole canvas or only what is on screen
 
-##  Features
+Drawings are saved in a local Room database. The app does not need internet.
 
-- **Cross-Platform Support:** Runs on Android and Desktop (JVM).
-- Infinite Canvas: Draw without limits on a canvas that expands as you create.
-- Minimap Navigation: Easily orient yourself and navigate large drawings with a real-time minimap.
-- Save to Gallery: Export your artwork and save it directly to your mobile gallery.
-- **Shared UI:** 100% shared UI code using Compose Multiplatform.
-- **Canvas Drawing:** Smooth drawing experience using Compose Canvas. 
-- **Material Design 3:** Modern and adaptive interface.
-- **Adaptive Layout:** UI adapts to different screen sizes (Phone vs. Desktop window).
+## Stack
 
-##  Tech Stack
+Kotlin 2.1, Compose Multiplatform, Room (KMP), Coroutines and StateFlow, FileKit. GitHub Actions for builds.
 
-- **Language:** [Kotlin](https://kotlinlang.org/) (100%)
-- **Framework:** [Kotlin Multiplatform (KMP)](https://kotlinlang.org/docs/multiplatform.html)
-- **UI:** [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)
-- **Build System:** Gradle (Kotlin DSL)
-- **State Management:** generic `ViewModel` / `StateFlow`
+## How to run
 
-##  How to Run
+You need JDK 17 and Android Studio. On Windows use `gradlew.bat` instead of `./gradlew`.
 
-###  Android
+```bash
+# Android
+./gradlew :composeApp:assembleDebug
 
-To build and run the application on an Android device or emulator:
+# Desktop
+./gradlew :composeApp:run
+```
 
-1. Open the project in **Android Studio**.
-2. Select the `composeApp` configuration.
-3. Select your target device.
-4. Click **Run** (or run `./gradlew :composeApp:assembleDebug`).
+The desktop build is broken on main right now, since the text wrapping change. Android is fine. To run it on desktop, check out `ac36610`, the last commit where it builds.
 
-###  Desktop (JVM)
-
-To run the application on your desktop:
-
-1. Open the **Gradle** tool window in IntelliJ/Android Studio.
-2. Navigate to `composeApp > Tasks > compose desktop > run`.
-3. Or run the following command in the terminal:
-   ```bash
-   ./gradlew :composeApp:run
-
-## Project Structure
-- composeApp: The main module containing the application code.
-
-- commonMain: Shared code (UI, Logic, ViewModels) used by all platforms.
-
-- androidMain: Android-specific implementations.
-
-- jvmMain: Desktop-specific implementations.
-
-## Contribution
-Contributions are welcome! If you'd like to add iOS support or new drawing tools:
-
-- Fork the repository.
-
-- Create a feature branch.
-
-- Submit a Pull Request.
+Most of the code is in `composeApp/src/commonMain`. `androidMain` and `jvmMain` only have the platform parts, like the database path and saving images.
